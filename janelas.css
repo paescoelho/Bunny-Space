@@ -1,0 +1,45 @@
+/* Windows of shortcuts, preferences and news sources */
+#prefs{width:min(430px,96vw);margin:16px 16px 16px auto;max-height:calc(100dvh - 32px)}
+.opt{display:grid;gap:8px;margin:18px 0;font-size:14px}
+.seg{display:flex;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:13px}
+.seg label{flex:1;margin:0!important;padding:8px 4px;border-radius:10px;text-align:center;white-space:nowrap;color:var(--dim);cursor:pointer;transition:background-color .16s,color .16s}
+.seg label:hover{color:var(--text)}
+.seg input{position:absolute;opacity:0;width:1px!important;height:1px!important}
+.seg label:has(:checked){background:var(--up);color:var(--accent)}
+.seg label:has(:focus-visible){outline:2px solid var(--accent)}
+#prefs h3{margin:26px 0 4px;font-size:15px}
+#prefs p{margin:0 0 12px;font-size:13px}
+#pct{float:right;color:var(--accent)}
+#target,#bookmarkFolder{display:block;width:100%;margin:9px 0}
+#manage button{font-size:12px;padding:7px 10px}
+#newSpace{margin-top:10px}
+.logo{display:flex;align-items:center;gap:16px;margin:20px 0 4px;min-height:84px}
+.logo .row{flex-wrap:wrap}
+.logo button{font-size:13px;padding:8px 11px;background:none}
+#seek{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.logo .ic,#improve .ic{width:17px;height:17px}
+#opcoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0 4px}#opcoes:empty{display:none}
+#opcoes>*{display:grid;place-items:center;aspect-ratio:1;max-height:70px;width:100%;padding:0;border:1.5px solid transparent;border-radius:15px;background:var(--bg);transition:border-color .16s,background-color .16s}
+#opcoes img{width:68%;aspect-ratio:1}
+#opcoes button:hover{border-color:var(--line)}#opcoes [aria-checked=true]{border-color:var(--accent);background:var(--soft)}
+#opcoes .vago{animation:espera 1.1s ease-in-out infinite alternate}#opcoes .vago:nth-child(even){animation-delay:.25s}
+#opcoes .quieto{animation:none;opacity:.5}
+@keyframes espera{from{opacity:.45}}
+#avisoAcesso{display:block;margin:2px 0 0;font-size:12.5px;line-height:1.45}#avisoAcesso[hidden]{display:none}
+#logoInfo{display:block;margin-top:7px;font-size:12.5px;min-height:1.5em}
+#thumb{--ico:64px;flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:18px;background:var(--bg)}
+#thumb>img,#thumb i{display:grid;place-items:center;width:64px;height:64px;border-radius:23%;font:600 27px system-ui}
+#thumb>.ic{color:var(--dim)}
+#edit{width:min(510px,94vw)}
+#manager{width:min(94vw,550px);max-height:90dvh}
+#manager .line{display:flex;align-items:center;gap:8px}
+#manager .fill{flex:1;min-width:0;overflow-wrap:anywhere}
+#manager .line button{flex:none;font-size:13px;padding:8px 11px;white-space:nowrap}
+#manager .entry{border-bottom:1px solid var(--line);padding:11px 0}
+#manager small{display:block;font-size:12px}
+#manager p{font-size:13px;margin:12px 0}
+#manager select{display:block;width:100%;margin:8px 0}
+#manager .dot{width:9px;height:9px;border-radius:50%}
+#manager .end{justify-content:flex-end}
+#manager #warn{color:#ffbc91}
+#cidadeBusca input{margin:0;flex:1;min-width:0}#cidades{display:grid;gap:6px;margin-top:8px}#cidades .cidade{justify-content:flex-start;text-align:left;font-size:13.5px;font-weight:500;background:none}

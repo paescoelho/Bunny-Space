@@ -1,0 +1,48 @@
+/* Stroll: never takes a click, and only the small figure is on its own layer */
+#palco{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:strict}
+.px,.py{position:absolute;left:0;top:0;width:0;height:0}
+.px{will-change:transform}
+.py #mascote{position:absolute;bottom:0;left:0;margin-left:calc(var(--alto)*-.3125);transform-origin:50% 100%;height:var(--alto)}
+.sombra{position:absolute;left:-15px;top:-3px;width:30px;height:6px;border-radius:50%;background:radial-gradient(#000a,#0000 70%)}
+.corda{position:absolute;width:2px;margin-left:-1px;border-radius:2px;transform-origin:50% 0;background:repeating-linear-gradient(160deg,#e9dcc0 0 3px,#b9a67f 3px 5px)}
+.obj{fill:none;position:absolute;overflow:visible;pointer-events:none}
+.solto{position:absolute;pointer-events:none}
+.po{width:9px;height:9px;margin:-4px;border-radius:50%}
+.buraco{border-radius:50%;background:radial-gradient(#000 45%,#05080d 70%,#1d2836)}
+.voa{width:0;height:0}
+.bolha{border-radius:50%;border:1px solid #bfe9ffb0;background:radial-gradient(circle at 32% 28%,#ffffffb0 0 8%,#0000 22%),#8fd3ff22}
+.ze{font:600 13px system-ui;color:#b9c6ff}
+.bola{border-radius:50%;left:0;top:0;background:radial-gradient(circle at 34% 28%,#fffc 0 10%,#fff0 34%),radial-gradient(circle at 60% 70%,#0000 55%,#0004) #64e4c9}
+.anel{border-radius:50%;border:2px solid #64e4c9}
+.flash{background:radial-gradient(closest-side,#fff,#fffa 40%,#fff0)}
+.retrato{display:grid;place-items:center;padding-bottom:8px;background:#f4f7fb;border-radius:4px;box-shadow:0 5px 14px #0007}
+.lente{border-radius:50%;overflow:hidden;background:#101a26;box-shadow:0 0 0 4px #e2b877,0 6px 16px #0009}
+.copia{display:grid;place-items:center;color:#fff;border-radius:23%;font:600 20px system-ui;overflow:hidden}.copia img,.copia svg{width:100%;height:100%;object-fit:contain}
+.lustro{overflow:hidden;border-radius:23%}
+.vaga{width:10px;height:10px;border-radius:50%;background:#f3ffa8;box-shadow:0 0 12px 5px #e8ff7a88}
+.tinta{height:4px;border-radius:4px;transform-origin:0 50%;background:linear-gradient(90deg,#69e6cc,#98bcff,#f9a9dc,#ffc577,#ffe58a)}
+.casinha{height:15px;border:2px solid;border-radius:4px;font:700 10px/11px system-ui;text-align:center;transform:skewX(-14deg)}
+.fio{height:2px;margin-top:-1px;border-radius:2px;background:#e9dcc0;transform-origin:0 50%}.claro{height:1px;background:#dfe7f2b0}
+.argola{width:26px;height:14px;border:2px solid #e9dcc0;border-radius:50%}
+.aro{border:3px solid #ff9ed0;border-radius:50%}
+.vapor{width:7px;height:7px;border-radius:50%;background:#fff9;filter:blur(1.5px)}
+.letra{font-weight:800;line-height:1;font-family:system-ui}
+.papel{width:6px;height:9px;border-radius:1.5px}
+.ponteiro{width:2px;border-radius:2px;background:#26324a;transform-origin:50% 100%}
+.lousa{padding:4px;background:#1f4d43;border:4px solid #b98a55;border-radius:7px;box-shadow:0 6px 18px #0007}.lousa svg{width:100%;height:100%}
+.codigo{font:700 15px ui-monospace,monospace;white-space:nowrap}
+.cubo{border-radius:4px;box-shadow:inset -4px -4px 0 #0002,inset 3px 3px 0 #fff4}
+.fala{display:flex;align-items:center;justify-content:center;gap:3px;width:34px;height:22px;border-radius:11px 11px 11px 3px;background:#f4f8fc}.fala i{width:4px;height:4px;border-radius:50%;background:#3a465c}
+.aroluz{border-radius:50%;border:6px solid #fff6e0;box-shadow:0 0 22px 6px #ffe9b866,inset 0 0 22px 4px #ffe9b844}
+.tela{overflow:hidden;border:3px solid #4a5a74;border-radius:9px;background:#101a26}
+.brilhotela{background:radial-gradient(closest-side,#7cc8ff3d,#7cc8ff00)}
+.milho{width:7px;height:7px;margin:-3px;border-radius:50% 60% 45% 55%;background:#fff3c4}
+.cortina{overflow:hidden;border-radius:10px 10px 0 0}.cortina i{position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#b3263c 0 9px,#d63c50 9px 18px);transform-origin:0 50%}.cortina i+i{inset:0 0 0 50%;transform-origin:100% 50%}
+@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
+.vinil{border-radius:50%;background:radial-gradient(closest-side,#16202f 0 5%,#ff8a4c 6% 30%,#0000 31%),repeating-radial-gradient(closest-side,#1c2534 0 3%,#2c3a50 4% 5%);overflow:hidden}.vinil::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--g),#fff0 0 8%,#fff5 12%,#fff0 18% 58%,#fff4 62%,#fff0 68%)}
+.barraeq{border-radius:4px 4px 0 0;opacity:.85;transform:scaleY(0);transform-origin:50% 100%}
+.degrau{height:11px;border-radius:5px;box-shadow:inset 0 -4px 0 #0003}
+.carga{padding:3px;border-radius:99px;background:#101a26;border:2px solid #dfe7f2}.carga i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#64e4c9,#98bcff)}
+.solto.copia{position:absolute}
+#stories article.lendo{background:var(--card)}
+.gota{width:7px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:#7cd0ff}

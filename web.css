@@ -1,0 +1,10 @@
+/* Bunny Space on the web: no news strip, and a layout for the phone. */
+html.web .so-extensao,html.web #improve,html.web #seek,html.web #opcoes,html.web #avisoAcesso,html.web label:has(#auto){display:none!important}
+html.web #news{display:none!important}
+@media (max-width:700px){
+ html.web body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ /* On the phone the shortcuts start right under the bar, where the thumb reaches them. */
+ html.web #grid{align-content:start;padding-top:8px}
+ /* The tour card sits at the bottom, clear of what it points to. */
+ html.web #tour .tr-card{left:12px!important;right:12px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:auto;translate:none}
+}

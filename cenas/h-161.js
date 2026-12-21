@@ -1,0 +1,55 @@
+'use strict';
+// Magnets and static electricity: 161 to 170.
+{
+const {R,pc,tx,letra,roupa,em,eu,orelha,vira,voa,brilho,po,gotas,sobrancelha,sin,cos,ESTRELA}=bunny.palco.roteiro;
+const ferradura='r M-12 0V-12A12 12 0 0 1 12 -12V0H5V-12A5 5 0 0 0 -5 -12V0Z|b r-12,-4,7,5|b r5,-4,7,5',barra=(a,b)=>`${a} r-16,-5,16,10,1|${b} r0,-5,16,10,1|b@.7 r-16,-5,32,2`;
+bunny.guarda({
+// Nothing on the floor moves: only the button of his own waistcoat
+async h161(){
+ const co=roupa('corpo','z M-15 -25L-3 -25 0 -12 3 -25 15 -25 17 0H-17Z|-#3a62b4/1.500 M0 -12V0',{}),bt=roupa('corpo','d o0,-6,3|n o0,-6,1',{}),im=pc(ferradura,{}).mao(2,{x:2,y:4,r:180,fixo:true}),ob=[pc('#e9b872 e0,-4,8,4|t o-3,-5,1|t o2,-3,1',{x:58}),pc('g M0 0C-10 -2 -12 -16 0 -20 12 -16 10 -2 0 0Z|-#2f7d45/1 M0 0V-17',{x:80}),pc('s r-7,-12,14,12,2|b r-5,-9,10,2',{x:102})],fi=pc('-d1.500 M0 0L1 0',{o:0});void co;void fi;
+ await R([[240,'olha'],...ob.map((p,i)=>[280,'olha DB baixoD',{a2:[52,66,80][i],a2x:[6,18,30][i],x:i*8,lean:i*4},()=>p.treme(2,200)]),[260,'firme encara desconfia b0'],[220,'peito baixo',{a1:-24,a1x:0,a2:-20,a2x:-6,a2y:0}]]);
+ const b2=pc('d o0,0,4|n o0,0,1.300',{x:0,y:-6});bt.poe({o:0});b2.vai({x:20,y:-22},200,'ease-in');
+ await R([[200,'DB susto abreO',{a2:70,a2x:4}],[260,'DC cimaD',{},()=>b2.vai({x:44,y:-58},260,'ease-out')],[240,{a2:150},()=>b2.vai({x:42,y:-70},240)],[240,{a2:110},()=>b2.vai({x:50,y:-44},240)],[300,'firme encara'],[260,'peito baixo feliz',{},()=>b2.vai({x:0,y:-6,s:.8},250,'ease-in-out')],[160,'b0 abreO',{},()=>{b2.some(40);bt.poe({o:1})}]])},
+// Poles that repel; turn one round and the paws meet
+async h162(){
+ const A=pc(barra('z','r'),{}).mao(1,{x:8,y:-2,fixo:true}),B=pc(barra('r','z'),{}).mao(2,{x:-8,y:-2,fixo:true}),re=()=>{for(const s of [-1,1])for(let i=0;i<2;i++){const l=pc('-a1.800@.8 M0 -7Q5 0 0 7',{x:s*(4+i*5),y:-18,sx:s});l.vai({x:s*(12+i*5),o:0},300).fim.then(()=>l.n.remove())}};
+ const P={a1:30,a1x:-10,a1y:-16,a2:-30,a2x:10,a2y:-16},J={a1:40,a1x:14,a1y:-16,a2:-40,a2x:-14,a2y:-16},O={a1:0,a1x:-40,a1y:-20,a2:0,a2x:40,a2y:-20};
+ await R([[240,'encara',O],[220,'baixo',P],[130,'susto',O,re],[260,'firme abreO',P],[200,{...P,lean:5,w1:.8,w2:.8,sq:.2},re],[140,'susto',O,re],[260,'firme desconfia encara'],[260,'olhaE abreO',{hd:-6}],[280,'olha baixo',{hy:0},()=>{B.larga();B.vai({x:B.x+2,y:B.y-10,r:180},270,'ease-in-out',12).fim.then(()=>B.mao(2,{x:-8,y:-2,r:180,fixo:true}))}],[220,'encara',P],[90,'susto',{a1:46,a1x:24,a1y:-16,a2:-46,a2x:-24,a2y:-16,sq:.15},()=>brilho(0,-20,6)],[300,{lean:-3}],[200,'firme puxa',{x:0,lean:-5}],[180,{lean:5}],[320,'firme feliz'],[160,'abreO']])},
+// A toy crane stacks washers very neatly
+async h163(){
+ const gu=pc('a r-5,-96,5,96|a M-5 -96H66V-91H-5Z|-#b98512/1.200 M-5 -10L0 -22 -5 -34 0 -46 -5 -58 0 -70 -5 -82 0 -92|n r-12,-5,20,5,1',{x:56}),ca=pc('',{x:112,y:-91}),fi=ca.mais('-d1.500 M0 0V20'),bo=ca.mais('l M-8 0H8V-9H-8Z|-#b9561c/1.500 M-8 -6.500H8M-8 -4H8M-8 -1.500H8|n r-10,0,20,3,1',{y:32}),an=[0,1,2].map(i=>pc('c e0,0,9,3|n e0,-.500,3.500,1.200|-d1 e0,-.800,9,3',{x:104+i*9,y:-3})),ct=pc('n r-9,-12,18,12,2|r o-3,-14,2.500|v o4,-14,2.500',{x:34,y:0});void gu;
+ const pega=(i,alvo)=>[[170,i%2?'DC cimaD':'D olha',{a2:[64,70,60][i]},()=>{ca.vai({x:an[i].x},160,'ease-in-out')}],[170,'baixoD',{},()=>{fi.vai({sy:2.500},150);bo.vai({y:62+12},150)}],[170,{},()=>{an[i].poe();fi.vai({sy:1.1},160);bo.vai({y:34},160);an[i].vai({y:-91+37+4},160)}],[180,'olha',{},()=>{ca.vai({x:80},170);an[i].vai({x:80},170)}],[130,'baixoD',{a2:52},()=>{fi.vai({sy:2.300-i*.2},120);bo.vai({y:66-i*5},120);an[i].vai({y:alvo},130,'ease-in').fim.then(()=>{fi.vai({sy:1},120);bo.vai({y:32},120)})}]];
+ await R([[220,'olha DB'],[160,{a2:56},()=>ct.treme(5,140)],...pega(0,-3),...pega(1,-8),...pega(2,-13),[260,'b0 espia',()=>0],[320,'firme feliz encara',{},()=>brilho(80,-26,4)],[160,'abreO']])},
+// The filings draw arcs, and he combs them like hair
+async h164(){
+ const im=pc(barra('r','z'),{x:86,y:-14,s:1.150}),L=[];for(const s of [1,-1])for(let i=0;i<4;i++){const w=20+i*4,h=12+i*11;L.push(pc(`-c1.800 M-18 0C${-18-w*.5} ${-h} ${18+w*.5} ${-h} 18 0`,{x:86,y:-14+(s<0?3:-3),sy:s<0?-.28:1,o:0}))}const li=[...Array(26)].map((_,i)=>pc('c r-2,-.700,4,1.400,.5',{x:52+(i*17)%70,y:-118-(i%4)*5,r:(i*47)%180})),pe=pc('r r-10,-3,20,3,1|r M-9 0h1.500v6h-1.500ZM-5.500 0h1.500v6h-1.500ZM-2 0h1.500v6h-1.500ZM1.500 0h1.500v6h-1.500ZM5 0h1.500v6h-1.500ZM8 0h1.500v6h-1.500Z',{o:0});void im;
+ await R([[220,'DA olha'],[200,'DC cimaD',{},()=>li.forEach((p,i)=>p.vai({y:-18-(i*13)%56},300+i%5*30,'ease-in'))],[220,{a2:124}],[300,'firme b0 abreO susto olha',{},()=>{li.forEach((p,i)=>p.vai({o:0,r:p.e.r+60},260));L.forEach((p,i)=>p.vai({o:.95},280))}],[300,'queixo firme'],[220,'DC abreO',{},()=>{pe.poe({o:1,x:58,y:-66});}],...[0,1].flatMap(k=>[[240,{a2:104,a2x:24,x:10},()=>{pe.vai({x:112,y:-60+k*14},230,'ease-in-out',6);L.slice(0,4).forEach(p=>p.onda(u=>({r:9*sin(u/2),y:-2*sin(u/2)}),260))}],[180,{a2:124,a2x:8,x:0},()=>pe.vai({x:58,y:-52},170)]]),[220,'b0',()=>pe.some(120)],[440,'feliz encara',{hd:8},()=>L.slice(0,4).forEach((p,i)=>p.onda(u=>({sy:1+.06*sin(u-i*.1)}),440))],[160,'abreO cara']])},
+// Two bars that look the same. Only one of them repels: that is the magnet
+async h165(){
+ const cb='c r-16,-5,32,10,1|b@.6 r-16,-5,32,2',a=pc(cb,{x:66,y:-12}),b2=pc(cb,{x:118,y:-12}),im=pc(barra('r','z'),{}).mao(2,{x:10,y:-4,fixo:true}),ch=roupa('cabeca','#8a6f4a M-28 -58C-26 -80 26 -80 28 -58Z|#6e5738 M-28 -60H28L38 -54H-38Z|#6e5738 o0,-77,3',{}),es=pc(ESTRELA,{x:104,y:-36,s:0});void ch;
+ await R([[240,'olha'],[260,'DB olha',{a2:84,a2x:0}],[200,{a2:78},()=>a.vai({x:60,y:-22},140,'ease-in')],[280,'queixo'.replace('queixo','desconfia'),{},()=>em(140,()=>a.vai({y:-12,x:66},140,'ease-in'))],[260,'abreO espia',{a2x:34,a2:80}],[160,'susto',{},()=>b2.vai({x:140},180,'ease-out').treme(8,260)],[260,'firme encara',{a2x:0}],[260,'espia abreO',{a2x:36,a2:80}],[160,{},()=>b2.vai({x:152},170,'ease-out').treme(8,240)],[260,'firme olha DC',{},()=>{b2.vai({x:118},240);es.vai({x:118,y:-30,s:2},260,'ease-out')}],[420,'feliz encara DA',{},()=>es.gira(1,420)],[160,'abreO b0']])},
+// Rubs a balloon on his head: the fur follows it everywhere
+async h166(){
+ const ba=pc('r M0 0C-20 -8 -20 -42 0 -42S20 -8 0 0Z|r M-3 3L0 -1 3 3Z|b@.5 e-7,-30,3,6',{x:44,y:-40}),pe=roupa('cabeca',[-14,-10,-6,-2,2,6,10,14].map(x=>`-#e8eef7/2.600 M${x} -59Q${x*1.100} -66 ${x*1.250} -73`).join('|'),{sy:.15,y:-9,o:0});
+ const solta2=(sx,r)=>({sy:1.150,r,y:8,o:1,x:sx});
+ await R([[220,'DA cimaD'],[160,'DA cima',{},()=>ba.vai({x:20,y:-62,r:-30},150)],...[0,1,2,3].map(i=>[130,{a2x:i%2?34:10,hd:i%2?5:-5},()=>{ba.vai({x:i%2?20:-10,y:-60},125);pe.vai({o:1,sy:.3+i*.1},100)}]),[260,'D olha',{},()=>{ba.vai({x:56,y:-70,r:10},250);pe.vai(solta2(0,14),240)}],[260,'cimaD susto',{},()=>pe.treme(4,260)],[300,'agacha DC',{sq:.9},()=>{ba.vai({x:54,y:-58},280);pe.vai({r:8,sy:1.400},260)}],[260,'firme olhaE EC b0',{a1:-120},()=>{ba.vai({x:-40,y:-78,r:-16},260,'ease-in-out',14);pe.vai({r:-16},300)}],[300,'cima encara desconfia',{},()=>pe.onda(u=>({r:5*sin(u)}),300)],[260,'abreO b0 cima',{},()=>ba.vai({x:-34,y:-170},600,'ease-in')],[300,{},()=>pe.vai({r:0,sy:1.3},200)],[300,'encara feliz',{},()=>pe.vai({sy:.12,y:-9,o:0},260,'ease-in')]])},
+// The strips of the paper crown open one by one
+async h167(){
+ const C=['v','a','s','#98bcff','l','v','a'],T=C.map((c,i)=>roupa('cabeca',`${c} r-3,-24,6,25,3`,{x:-18+i*6,y:-60,o:1})),ar=roupa('cabeca','b r-23,-64,46,6,2|a o-12,-61,1.500|a o0,-61,1.500|a o12,-61,1.500',{}),P0=[ar,...T];P0.forEach(p=>p.poe({o:0}));
+ P0.forEach((p,i)=>{const y=p.y;p.poe({y:y-40,o:1});p.vai({y},260,'ease-in')});
+ await R([[260,'cima DA EA'],[200,'b0 encara feliz'],...[3,2,4,1,5,0,6].map((i,k)=>[110,k%2?'abreO cimaD':'abreO olhaE cima',{hd:k%2?2:-2},()=>T[i].vai({r:(i-3)*24,sy:1.150},240,'cubic-bezier(.3,0,.3,1.600)')]),[260,'susto encara cima'],[360,'olha firme',{lk:0,ly:0},()=>T.forEach((p,i)=>p.onda(u=>({r:6*sin(u+i*.1)}),360,2))],[420,'feliz peito',{hd:8}],[240,{hd:-8}],[160,'abreO b0 cara']])},
+// Two ribbons cannot decide; it ends in a bow
+async h168(){
+ const A=pc('-s5 M0 0C0 14 0 30 0 46',{x:72,y:-78}),B=pc('-v5 M0 0C0 14 0 30 0 46',{x:88,y:-78}),de=(a,ms)=>{A.vai({r:a},ms,'ease-in-out');B.vai({r:-a},ms,'ease-in-out')},la=roupa('maos','s M0 -20C-12 -32 -24 -28 -20 -19 -18 -12 -8 -14 0 -20Z|v M0 -20C12 -32 24 -28 20 -19 18 -12 8 -14 0 -20Z|-s4 M-1 -18L-9 -4|-v4 M1 -18L9 -4|a r-4,-24,8,8,2',{o:0});
+ await R([[240,'DC cimaD'],[260,{a2:124},()=>de(24,250)],[260,'susto',{},()=>de(34,250)],[240,'firme desconfia DC',{},()=>de(-9,230)],[240,'olha',{},()=>de(-12,230)],[240,'abreO cimaD',{},()=>de(26,230)],[240,'encara'],[280,'leva puxa olha',{},()=>{A.vai({x:40,y:-60,r:-30,s:.7},270);B.vai({x:40,y:-60,r:30,s:.7},270)}],[130,'firme junta baixo',{lean:3},()=>{A.vai({x:0,y:-30,s:.3,o:0},130);B.vai({x:0,y:-30,s:.3,o:0},130)}],[130,{lean:-3}],[130,{lean:3}],[240,'firme b0 susto encara',{},()=>{la.poe({o:1});la.surge(220)}],[420,'feliz EA DA',{},()=>la.onda(u=>({r:4*sin(u)}),420)],[160,'abreO b0']])},
+// The two leaves open, and his ears copy the angle
+async h169(){
+ const el=pc('w@.2 M-18 0V-34C-18 -46 18 -46 18 -34V0Z|-d1.500 M-18 0V-34C-18 -46 18 -46 18 -34V0|n r-22,-4,44,5,2|a r-1.500,-62,3,36|a o0,-66,8|b@.6 o-3,-69,2',{x:84}),a=pc('#ffd76a r-3.500,0,3.500,20,1',{x:84,y:-27}),b2=pc('#ffd76a r0,0,3.500,20,1',{x:84,y:-27}),ab=(g,ms)=>{a.vai({r:g},ms);b2.vai({r:-g},ms)},fa=()=>voa('a M2 -5L-3 1H0L-1 5 4 -1H1L3 -5Z',2,72,-66,{dx:8,dy:8,ms:260,s:.8});void el;
+ const or=g=>({el:-g,er:g});
+ await R([[240,'olha'],[260,'DC',{a2x:10}],[200,{a2x:22,a2:132},()=>{ab(22,200);fa()}],[260,'susto olha baixoD'],[260,'encara firme',or(22)],[240,'olha',{...or(22),a2x:32,a2:132},()=>{ab(42,220);fa()}],[280,'encara',or(42)],[240,'olha b0',or(42),()=>ab(6,230)],[280,'encara desconfia',{...or(0),hd:0}],[200,'DC abreO',{a2x:34,a2:132},()=>{ab(64,180);fa()}],[260,'susto encara',or(66)],[420,'feliz b0',or(66)],[260,'abreO cara',{},()=>ab(0,240)]])},
+// A spark passes through three paper friends; the last one smiles
+async h170(){
+ const bo='y o0,-22,8|y M-3 -15H3L5 0H1L0 -6 -1 0H-5Z|-#f6efdc/4 M-5 -11L-17 -13M5 -11L17 -13|k o-3,-23,1|k o3,-23,1',X=[58,90,122],Q=X.map(x=>pc(bo,{x,s:1.050})),bc=Q.map(q=>q.mais('-k1.200 M-2.500 -18.500h5')),so=Q[2].mais('-k1.500 M-4 -20Q0 -15 4 -20',{o:0}),ga=Q.map(q=>q.mais('i@.5 o0,-22,11',{o:0})),ce=pc('a M3 -8L-5 1H0L-3 8 5 -2H0L4 -8Z|i@.4 o0,0,9',{x:34,y:-28,s:0});
+ await R([[220,'olha'],[160,'junta baixo firme'],[110,{a1x:46}],[110,{a1x:34}],[110,{a1x:46}],[200,'D olha',{},()=>ce.vai({x:40,y:-16,s:1},180,'ease-out')],...X.map((x,i)=>[220,i%2?'olha':'olha abreO',{lk:[12,17,22][i],a2:88},()=>{ce.vai({x,y:-24},200,'ease-in-out',12);em(190,()=>{ga[i].onda(u=>({o:1}),10);ga[i].vai({o:1},60).fim.then(()=>ga[i].vai({o:0},240));Q[i].treme(6,240)})}]),[200,'firme b0 susto',{},()=>{ce.vai({s:0,o:0},120);bc[2].poe({o:0});so.poe({o:1});ga[2].vai({o:1},160);brilho(122,-28,5)}],[420,'olha feliz',{},()=>Q[2].onda(u=>({y:-6*Math.abs(sin(u))}),420,2)],[300,'encara'],[160,'abreO']])}
+});
+}
