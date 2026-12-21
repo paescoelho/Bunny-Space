@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), grid=$('#grid'), db=browser.storage.local;
 const brands=new Map([
  ['chatgpt.com','ChatGPT','openai'],['claude.ai','Claude','claude'],['github.com','GitHub','github'],['mail.google.com','Gmail','gmail'],['drive.google.com','Drive','googledrive'],
  ['web.whatsapp.com','WhatsApp','whatsapp'],['www.youtube.com','YouTube','youtube'],['open.spotify.com','Spotify','spotify'],['www.netflix.com','Netflix','netflix'],['lichess.org','Lichess','lichess'],
- ['www.google.com','Google','google'],['www.reddit.com','Reddit','reddit'],['www.facebook.com','Facebook','facebook'],['www.instagram.com','Instagram','instagram'],['fedoraproject.org','Fedora','fedora'],['www.wikipedia.org','Wikipedia','wikipedia']
+ ['www.google.com','Google','google'],['ss.cursos.fgv.br','FGV','fgv'],['escm.unimestresuperior.com','ESCM','escm'],['www.globo.com','Globo','globo'],['www.reddit.com','Reddit','reddit'],['www.facebook.com','Facebook','facebook'],['www.instagram.com','Instagram','instagram'],['fedoraproject.org','Fedora','fedora'],['www.wikipedia.org','Wikipedia','wikipedia']
 ].map(([host,name,icon])=>[host,{name,icon}]));
 const uid=()=>crypto.randomUUID(), home='home',base={refined:true,oled:false,blank:false,keys:false,multi:false,immersive:false,mini:false,anim:true,passeio:'1',alpha:100,clock:'m',dateOn:true,sleep:'0',size:'m'};
 const el=(tag,text,cls)=>{const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;return a};
@@ -50,11 +50,25 @@ function ask(text,{value,ok='Confirmar'}={}){
  box.returnValue='';box.showModal();(named?input:$('#askOk')).focus();if(named)input.select();
  return new Promise(done=>box.addEventListener('close',()=>{const yes=box.returnValue==='ok';bunny(yes?'sim':'nao');done(yes?named?input.value.trim():true:null)},{once:true}));
 }
+// The web version's starting shortcuts.
+const padroesWeb=()=>[['ss.cursos.fgv.br'],['escm.unimestresuperior.com'],[0],['www.google.com'],['www.globo.com']].map(([h])=>h?{name:brands.get(h).name,url:'https://'+h+'/'}:{name:trad(xadrez.name),url:xadrez.url}).map(t=>({...t,id:uid(),parent:home}));
 async function load(){
- const r=await db.get('model');if(r.model)return r.model;
+ const r=await db.get('model');
+ if(r.model){
+  // Once: the shortcuts that came with the first web version give way to the new ones. Shortcuts added by hand stay, after them.
+  let feito=true;try{feito=localStorage.getItem('padroes2')==='1'}catch{}
+  if(!feito){
+   const velhos=new Set([xadrez.url,'https://www.youtube.com/','https://open.spotify.com/','https://www.netflix.com/','https://mail.google.com/']);
+   const m=r.model,novos=padroesWeb(),ja=new Set(novos.map(t=>t.url));
+   m.items=[...novos,...m.items.filter(t=>!(t.parent===home&&(velhos.has(t.url)||ja.has(t.url))))];m.rev=uid();
+   await db.set({model:m});try{localStorage.setItem('padroes2','1')}catch{}
+  }
+  return r.model;
+ }
+ try{localStorage.setItem('padroes2','1')}catch{}
  // A new install starts with two spaces: Pessoal, with five shortcuts, and Diversos, empty.
  const saved=(await db.get('state')).state,old=saved||{spaces:[{id:home,name:trad('Pessoal')},{id:uid(),name:trad('Diversos')}],opt:{...base},
-  items:[{name:trad(xadrez.name),url:xadrez.url},...['www.youtube.com','open.spotify.com','www.netflix.com','mail.google.com'].map(host=>({name:brands.get(host).name,url:'https://'+host+'/'}))].map(t=>({...t,id:uid(),parent:home}))};
+  items:padroesWeb()};
  await need('modelo.js');const pack=await prepare(old);await db.set(saved?pack:{...pack,tour:1});await db.remove('state');return pack.model;
 }
 const locked=fn=>navigator.locks.request('bunny-model',fn);
@@ -394,7 +408,8 @@ $('#theme').onclick=()=>{bunny('brilho');change(m=>{m.opt.oled=!m.opt.oled})};
  await idioma.pronto;
  space=localStorage.getItem('space')||home;
  const cached=(await db.get('model')).model;
- const first=cached||await locked(load);
+ let migra=false;try{migra=!!cached&&localStorage.getItem('padroes2')!=='1'}catch{}
+ const first=cached&&!migra?cached:await locked(load);
  try{await primeFirstView(first)}catch{/* Retry in the rendering batch. */}
  if(!state)apply(first);
  performance.mark('bunny-ready');
