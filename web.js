@@ -1,4 +1,10 @@
 'use strict';
+// Safari has no requestIdleCallback: without it the page stopped after drawing the shortcuts
+// (no tour, no rabbit, "Falha ao abrir o armazenamento"). A short timer does the same job.
+if(!('requestIdleCallback' in globalThis)){
+ globalThis.requestIdleCallback=(f,o)=>{const t0=Date.now();return setTimeout(()=>f({didTimeout:!!o?.timeout,timeRemaining:()=>Math.max(0,12-(Date.now()-t0-40))}),40)};
+ globalThis.cancelIdleCallback=id=>clearTimeout(id);
+}
 // Bunny Space on the web (for Safari on the iPhone, and any other browser).
 // The page is the same as the extension's; the few extension calls it makes are answered here, with the
 // browser's own storage. Nothing leaves the device except the weather, as in the extension.
