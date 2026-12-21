@@ -6,7 +6,8 @@
  const toque=matchMedia('(pointer:coarse)'),calmo=matchMedia('(prefers-reduced-motion:reduce)');
  if(!toque.matches)return;
  const raiz=document.documentElement,body=document.body;
- const ligado=()=>{try{return localStorage.getItem('profundidade')==='1'}catch{return false}};
+ // On by default; only an explicit "off" in Preferences turns it off.
+ const ligado=()=>{try{return localStorage.getItem('profundidade')!=='0'}catch{return true}};
  const pode=()=>!calmo.matches&&!body.classList.contains('classic')&&!body.classList.contains('calmo');
  const fundo=document.createElement('div');fundo.id='px-fundo';fundo.setAttribute('aria-hidden','true');
  body.prepend(fundo);raiz.classList.add('px');
@@ -54,7 +55,14 @@
  // never one on a shortcut or a button, so the question never gets in the way of opening a site.
  const libera=()=>pedir?DeviceOrientationEvent.requestPermission().then(r=>r==='granted').catch(()=>false):Promise.resolve(true);
  const toqueLivre=e=>{
-  if(!ligado()||chegou||e.target.closest('a,button,input,select,textarea,label,dialog,.tile,#menuNome'))return;
+  if(!ligado()||chegou)return;
+  // The tour's last button is a good moment: the person has just finished reading.
+  if(e.target.closest('#tour')){setTimeout(()=>{if(!document.getElementById('tour')||!document.querySelector('#tour .tr-card'))pede()},30);return}
+  if(e.target.closest('a,button,input,select,textarea,label,dialog,.tile,#menuNome'))return;
+  pede();
+ };
+ const pede=()=>{
+  if(chegou)return;
   removeEventListener('click',toqueLivre,true);
   libera().then(ok=>ok&&ouve());
  };
