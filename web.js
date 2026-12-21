@@ -43,3 +43,6 @@
  };
  document.documentElement.classList.add('web');
 }
+// No zoom. Safari ignores user-scalable=no, so the pinch gesture itself is cancelled.
+for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});

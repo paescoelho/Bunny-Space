@@ -26,3 +26,6 @@ html.px body:not(.classic,.mini) .tile:not(.group,.before,.after,.glow)::after{
  opacity:calc(var(--alpha,100%) * .9)}
 @media (pointer:fine){.so-toque{display:none!important}}
 @media (prefers-reduced-motion:reduce){html.px :is(#grid,header,#px-fundo,.tile i){translate:none!important}}
+/* No zoom: double tap does not zoom, and fields are 16px so the iPhone does not zoom into them. */
+html.web,html.web body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){html.web :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px}}
