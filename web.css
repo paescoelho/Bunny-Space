@@ -8,3 +8,21 @@ html.web #news{display:none!important}
  /* The tour card sits at the bottom, clear of what it points to. */
  html.web #tour .tr-card{left:12px!important;right:12px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:auto;translate:none}
 }
+/* Depth on the phone (profundidade.js). The page's light moves to its own layer, a bit larger
+   than the screen, so it can drift without showing an edge. */
+html.px body{background:transparent!important}
+#px-fundo{position:fixed;inset:-32px;z-index:-1;pointer-events:none;will-change:translate;
+ background:radial-gradient(ellipse at 50% -20%,#14303a,transparent 62%),var(--bg)}
+body:not(.classic,.oled) #px-fundo{background:radial-gradient(ellipse at 46% -16%,#12505299,transparent 53%),radial-gradient(ellipse at 100% 14%,#1f355a66,transparent 50%),radial-gradient(ellipse at 0% 88%,#123c4a40,transparent 46%),var(--bg)}
+body.oled #px-fundo{background:#000}
+html.px #grid{will-change:translate}
+/* The logos sit a little in front of their cards. */
+html.px body:not(.classic) .tile i{translate:calc(var(--px-x,0)*3px) calc(var(--px-y,0)*3px)}
+/* A thin reflection runs along the edge of the cards as the phone tilts. */
+html.px body:not(.classic,.mini) .tile:not(.group,.before,.after,.glow)::after{
+ content:"";position:absolute;pointer-events:none;inset:0;z-index:1;padding:1.2px;border-radius:inherit;
+ background:radial-gradient(62% 62% at calc(50% - var(--px-x,0)*60%) calc(30% - var(--px-y,0)*55%),#d4fff6b8,#7ef0dc30 45%,transparent 72%);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ opacity:calc(var(--alpha,100%) * .9)}
+@media (pointer:fine){.so-toque{display:none!important}}
+@media (prefers-reduced-motion:reduce){html.px :is(#grid,header,#px-fundo,.tile i){translate:none!important}}

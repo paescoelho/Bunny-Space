@@ -544,6 +544,9 @@ idioma.carrega({
   "Últimos 6 meses":"Last 6 months",
   "Últimos 7 dias":"Last 7 days",
   "às {0}":"at {0}",
-  "última busca {0}":"last search {0}"
+  "última busca {0}":"last search {0}",
+  "Profundidade ao inclinar o celular":"Depth when tilting the phone",
+  "Fundo, atalhos e logos se afastam um pouco quando o celular inclina. O Safari pede acesso ao movimento do aparelho.":"The background, shortcuts and logos drift apart a little as the phone tilts. Safari asks for access to the motion sensors.",
+  "O Safari não liberou o movimento do aparelho.":"Safari did not allow access to the motion sensors."
  }
 });
