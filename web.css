@@ -29,3 +29,8 @@ html.px body:not(.classic,.mini) .tile:not(.group,.before,.after,.glow)::after{
 /* No zoom: double tap does not zoom, and fields are 16px so the iPhone does not zoom into them. */
 html.web,html.web body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (pointer:coarse){html.web :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px}}
+.px-estado{margin:6px 0 0;font-size:13px;color:var(--dim)}
+.px-estado span{display:none}
+html.px-ativo .px-e-ativo,html.px-espera .px-e-espera,html.px-negado .px-e-negado{display:inline}
+html.px-ativo .px-e-ativo{color:var(--accent)}
+#pxAtivar{margin-left:6px}

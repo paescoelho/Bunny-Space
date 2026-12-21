@@ -547,6 +547,10 @@ idioma.carrega({
   "última busca {0}":"última búsqueda {0}",
   "Profundidade ao inclinar o celular":"Profundidad al inclinar el móvil",
   "Fundo, atalhos e logos se afastam um pouco quando o celular inclina. O Safari pede acesso ao movimento do aparelho.":"El fondo, los accesos y los logos se separan un poco al inclinar el móvil. Safari pide acceso al movimiento del dispositivo.",
-  "O Safari não liberou o movimento do aparelho.":"Safari no permitió el acceso al movimiento del dispositivo."
+  "O Safari não liberou o movimento do aparelho.":"Safari no permitió el acceso al movimiento del dispositivo.",
+  "Movimento ativo.":"Movimiento activo.",
+  "Aguardando permissão do Safari.":"Esperando el permiso de Safari.",
+  "Ativar agora":"Activar ahora",
+  "O Safari negou o acesso. Feche e abra a página para tentar de novo.":"Safari negó el acceso. Cierra y abre la página para intentarlo de nuevo."
  }
 });

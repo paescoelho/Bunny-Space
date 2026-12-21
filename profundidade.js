@@ -8,6 +8,7 @@
  const raiz=document.documentElement,body=document.body;
  // On by default; only an explicit "off" in Preferences turns it off.
  const ligado=()=>{try{return localStorage.getItem('profundidade')!=='0'}catch{return true}};
+ const estado=e=>{raiz.classList.remove('px-ativo','px-espera','px-negado');raiz.classList.add('px-'+e)};
  const pode=()=>!calmo.matches&&!body.classList.contains('classic')&&!body.classList.contains('calmo');
  const fundo=document.createElement('div');fundo.id='px-fundo';fundo.setAttribute('aria-hidden','true');
  body.prepend(fundo);raiz.classList.add('px');
@@ -45,6 +46,7 @@
   // The resting position follows the hand slowly, so the page re-centers after a few seconds.
   if(!base)base={x,y};
   base.x+=(x-base.x)*.012;base.y+=(y-base.y)*.012;
+  if(!chegou)estado('ativo');
   chegou=true;
   alvo={x:limite((x-base.x)/16),y:limite((y-base.y)/16)};
   anda();
@@ -63,20 +65,28 @@
  };
  const pede=()=>{
   if(chegou)return;
-  removeEventListener('click',toqueLivre,true);
-  libera().then(ok=>ok&&ouve());
+  removeEventListener('click',toqueLivre,true);removeEventListener('touchend',toqueLivre,true);
+  libera().then(ok=>{estado(ok?'espera':'negado');ok&&ouve()});
  };
 
  document.addEventListener('change',e=>{
   if(e.target.id!=='profundidade')return;
+  if(e.target.checked&&chegou)return;
   const caixa=e.target;
   try{localStorage.setItem('profundidade',caixa.checked?'1':'0')}catch{}
   if(!caixa.checked){para();return}
   libera().then(ok=>{
    if(ok){ouve();return}
+   estado('negado');
    caixa.checked=false;try{localStorage.setItem('profundidade','0')}catch{}
    typeof toast==='function'&&toast(trad('O Safari não liberou o movimento do aparelho.'));
   });
+ });
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('#pxAtivar'))return;
+  try{localStorage.setItem('profundidade','1')}catch{}
+  const c=document.getElementById('profundidade');if(c)c.checked=true;
+  libera().then(ok=>{estado(ok?'espera':'negado');ok&&ouve()});
  });
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(ouvindo){removeEventListener('deviceorientation',gira);ouvindo=false}}
@@ -85,7 +95,8 @@
  calmo.addEventListener('change',anda);
 
  // Where the permission is already granted (or not needed), the events simply start to arrive.
+ estado(pedir?'espera':'ativo');
  ouve();
- if(pedir)addEventListener('click',toqueLivre,true);
+ if(pedir){addEventListener('click',toqueLivre,true);addEventListener('touchend',toqueLivre,true)}
  if(pode())anda();else{agora={x:0,y:0};aplica()}
 })();

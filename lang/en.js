@@ -547,6 +547,10 @@ idioma.carrega({
   "última busca {0}":"last search {0}",
   "Profundidade ao inclinar o celular":"Depth when tilting the phone",
   "Fundo, atalhos e logos se afastam um pouco quando o celular inclina. O Safari pede acesso ao movimento do aparelho.":"The background, shortcuts and logos drift apart a little as the phone tilts. Safari asks for access to the motion sensors.",
-  "O Safari não liberou o movimento do aparelho.":"Safari did not allow access to the motion sensors."
+  "O Safari não liberou o movimento do aparelho.":"Safari did not allow access to the motion sensors.",
+  "Movimento ativo.":"Motion is on.",
+  "Aguardando permissão do Safari.":"Waiting for Safari's permission.",
+  "Ativar agora":"Turn on now",
+  "O Safari negou o acesso. Feche e abra a página para tentar de novo.":"Safari refused access. Close and reopen the page to try again."
  }
 });
